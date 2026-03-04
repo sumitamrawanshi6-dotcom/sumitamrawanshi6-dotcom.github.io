@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en"> 
+ <head> 
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>Full Holi Dhamaka</title>
+  <style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family: Arial, sans-serif;
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(-45deg,#ff9a9e,#fad0c4,#fbc2eb,#a6c1ee);
+  background-size:400% 400%;
+  animation:bgMove 8s ease infinite;
+}
+
+@keyframes bgMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+.container{
+  text-align:center;
+  position:relative;
+  width:100%;
+  max-width:420px;
+  padding:20px;
+}
+
+h1{
+  font-size:30px;
+  color:#fff;
+  text-shadow:0 0 10px #ff0080,0 0 20px #ffcc00;
+  animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow{
+  from{text-shadow:0 0 10px #ff0080}
+  to{text-shadow:0 0 25px #00ffff}
+}
+
+p{
+  margin:15px 0;
+  color:#fff;
+  font-size:14px;
+}
+
+button{
+  padding:14px 30px;
+  border:none;
+  border-radius:30px;
+  font-size:18px;
+  color:white;
+  background:linear-gradient(45deg,#ff0080,#ffcc00,#00ffff);
+  background-size:200% 200%;
+  animation:btnMove 3s infinite;
+  cursor:pointer;
+  box-shadow:0 0 15px rgba(0,0,0,0.3);
+}
+
+@keyframes btnMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+.pichkari{
+  position:absolute;
+  width:70px;
+  height:14px;
+  background:#3b82f6;
+  border-radius:20px;
+}
+
+.p1{top:-20px;left:-10px;transform:rotate(-25deg)}
+.p2{top:-20px;right:-10px;transform:rotate(25deg)}
+.p3{bottom:-20px;left:-10px;transform:rotate(25deg)}
+.p4{bottom:-20px;right:-10px;transform:rotate(-25deg)}
+
+.colorSplash{
+  position:absolute;
+  width:15px;
+  height:15px;
+  border-radius:50%;
+  animation:blast 2s linear forwards;
+}
+
+@keyframes blast{
+  0%{transform:scale(0);opacity:1}
+  100%{transform:scale(6);opacity:0}
+}
+
+.confetti{
+  position:absolute;
+  width:8px;
+  height:8px;
+  animation:fall linear forwards;
+}
+
+@keyframes fall{
+  0%{transform:translateY(-50px) rotate(0deg)}
+  100%{transform:translateY(110vh) rotate(720deg)}
+}
+
+</style>
+ </head>
+ <body>
+  <div class="container"> 
+   <div class="pichkari p1"></div> 
+   <div class="pichkari p2"></div> 
+   <div class="pichkari p3"></div> 
+   <div class="pichkari p4"></div> 
+   <h1>🌈 HAPPY HOLI 🌈</h1> 
+   <p>Full Dhamaka Colors, Masti &amp; Celebration 🎉🔥</p> <button onclick="holiDhamaka()">Play Holi 💦</button> 
+  </div>
+  <script>
+function playHoliSound(){
+  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  const oscillator = audioCtx.createOscillator();
+  const gainNode = audioCtx.createGain();
+
+  oscillator.type = 'sawtooth';
+  oscillator.frequency.setValueAtTime(400, audioCtx.currentTime);
+  oscillator.frequency.exponentialRampToValueAtTime(900, audioCtx.currentTime + 0.4);
+
+  gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
+  gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.5);
+
+  oscillator.connect(gainNode);
+  gainNode.connect(audioCtx.destination);
+
+  oscillator.start();
+  oscillator.stop(audioCtx.currentTime + 0.5);
+}
+
+function holiDhamaka(){
+
+  // Play Generated Sound (No File Needed)
+  playHoliSound();
+
+  // Big Color Splash
+  for(let i=0;i<25;i++){
+    let splash=document.createElement('div');
+    splash.className='colorSplash';
+    splash.style.background=`hsl(${Math.random()*360},100%,50%)`;
+    splash.style.left=Math.random()*window.innerWidth+'px';
+    splash.style.top=Math.random()*window.innerHeight+'px';
+    document.body.appendChild(splash);
+    setTimeout(()=>splash.remove(),2000);
+  }
+
+  // Confetti Rain
+  for(let i=0;i<50;i++){
+    let conf=document.createElement('div');
+    conf.className='confetti';
+    conf.style.background=`hsl(${Math.random()*360},100%,50%)`;
+    conf.style.left=Math.random()*window.innerWidth+'px';
+    conf.style.animationDuration=(2+Math.random()*3)+'s';
+    document.body.appendChild(conf);
+    setTimeout(()=>conf.remove(),5000);
+  }
+}
+</script> 
+ 
+</body></html>
